@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeScreen">
+
+    <fragment
+        android:id="@+id/homeScreen"
+        android:name="com.ubaydullayev.thenotes.fragments.HomeScreen"
+        android:label="HomeScreen">
+        <action
+            android:id="@+id/action_homeScreen_to_addNoteScreen"
+            app:destination="@id/addNoteScreen" />
+        <action
+            android:id="@+id/action_homeScreen_to_editNoteScreen"
+            app:destination="@id/editNoteScreen" />
+    </fragment>
+    <fragment
+        android:id="@+id/addNoteScreen"
+        android:name="com.ubaydullayev.thenotes.fragments.AddNoteScreen"
+        android:label="AddNoteScreen">
+        <action
+            android:id="@+id/action_addNoteScreen_to_homeScreen"
+            app:destination="@id/homeScreen" />
+    </fragment>
+    <fragment
+        android:id="@+id/editNoteScreen"
+        android:name="com.ubaydullayev.thenotes.fragments.EditNoteScreen"
+        android:label="EditNoteScreen">
+        <action
+            android:id="@+id/action_editNoteScreen_to_homeScreen"
+            app:destination="@id/homeScreen" />
+
+        <argument
+            android:name="note"
+            app:argType="com.ubaydullayev.thenotes.model.Note"
+            app:nullable="true"
+            />
+    </fragment>
+</navigation>
